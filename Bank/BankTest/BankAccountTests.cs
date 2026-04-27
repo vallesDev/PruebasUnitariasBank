@@ -21,5 +21,20 @@ namespace BankTest
             double actual = account.Balance;
             Assert.AreEqual(expected, actual, 0.01, "Account not debited correctly");
         }
+
+        [TestMethod]
+        [ExpectedException(typeof(Exception))]
+        public void Debit_WhenBankAccountIsFrozen_ShouldThrowException()
+        {
+            // Arrange (Preparación)
+            double beginningBalance = 11.99;
+            double debitAmount = 10.00; // El monto no importa tanto aquí, porque la cuenta está bloqueada
+            BankAccount account = new BankAccount("Mr. Bryan Walton", beginningBalance);
+
+            account.FreezeAccount(); // <--- Aquí bloqueamos la cuenta
+
+            // Act (Acción)
+            account.Debit(debitAmount); // Esto debería lanzar la Exception
+        }
     }
 }
