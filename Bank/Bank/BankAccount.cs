@@ -49,9 +49,9 @@ namespace BankAccountNS
                 throw new ArgumentOutOfRangeException("amount");
             }
 
-            m_balance += amount; // código intencionadamente incorrecto
-        }
+            m_balance -= amount; // código corregido
 
+        }
         public void Credit(double amount)
         {
             if (m_frozen)
